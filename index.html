@@ -1,0 +1,231 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Haowen Sun">
+  <meta name="description" content="Haowen Sun’s academic homepage, research papers, and projects at Tsinghua University.">
+  <title>Haowen Sun</title>
+  <link rel="icon" type="image/svg+xml" href="assets/hs.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <table class="layout profile-header" role="presentation"><tbody><tr>
+      <td class="profile-copy">
+        <h1 class="name">Haowen Sun <span class="name-separator" aria-hidden="true">|</span> <span lang="zh-CN">孙浩文</span></h1>
+        <p>I am currently a PhD candidate in the Department of <a href="https://www.au.tsinghua.edu.cn/en/">Automation</a> at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>, advised by Prof. <a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/">Jiwen Lu</a>. After earning my B.Eng. in the Department of Automation at Tsinghua in 2022, I began my master’s studies there and transferred to the PhD program in 2024. I have been fortunate to work closely with Prof. <a href="https://duanyueqi.github.io/">Yueqi Duan</a> before I transferred to the PhD program.</p>
+        <div class="research-interests">
+          <p id="research-interests">My current research interests span three areas.</p>
+          <ul aria-labelledby="research-interests">
+            <li><strong>Agentic benchmarking and evaluation.</strong> I study how agents & MLLMs currently performs in various application tasks.</li>
+            <li><strong>Spatial reasoning and perception.</strong> I build 3D scene representations that help VLMs reasoning and scene perception.</li>
+            <li><strong>Realistic world modeling and generation.</strong> I explore methods for creating and generating realistic 3D worlds.</li>
+          </ul>
+        </div>
+        <p class="contacts"><a href="mailto:sunhw24@mails.tsinghua.edu.cn">Email</a> &nbsp;/&nbsp; <a href="https://scholar.google.com/citations?user=tGepc6EAAAAJ&amp;hl=en">Google Scholar</a> &nbsp;/&nbsp; <a href="https://github.com/sunboy0617">Github</a></p>
+      </td>
+      <td class="profile-photo"><a href="assets/haowen-campus.webp"><img src="assets/haowen-portrait.webp" width="480" height="480" alt="Haowen Sun standing beside a stone balustrade"></a></td>
+    </tr></tbody></table>
+    <section class="list-section" aria-labelledby="news"><h2 id="news">News</h2><ul class="honors-list">
+
+    <li><strong><time datetime="2026-12">2026-12</time>:</strong> We released <a href="https://arxiv.org/abs/2612.04362">EmbodiVerse</a>, a benchmark with 1,000 tasks across 143 robot embodiments.</li>
+    
+    <li><strong><time datetime="2026-08">2026-08</time>:</strong> We introduced <a href="https://arxiv.org/abs/2608.16859">HarnessEval-W</a> to evaluate physical consistency in generated videos via agentic harness.</li>
+    
+    <li><strong><time datetime="2026-06">2026-06</time>:</strong> We introduced <a href="https://arxiv.org/abs/2606.17040">R2RDreamer</a> for effectively augmenting robot demonstrations via generation.</li>
+      
+    <li><strong><time datetime="2026-02">2026-02</time>:</strong> Two papers (<a href="https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Proxy3D_Efficient_3D_Representations_for_Vision-Language_Models_via_Semantic_Clustering_CVPR_2026_paper.html">Proxy3D</a> and <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_RoboTAG_End-to-end_Robot_Pose_Estimation_via_Topological_Alignment_Graph_CVPR_2026_paper.pdf">RoboTAG</a>) have been accepted by CVPR 2026!</li>
+
+    <li><strong><time datetime="2025-10">2025-10</time>:</strong> One paper has been accepted by TMM!</li>
+
+  
+  </ul></section>
+
+    <section aria-labelledby="preprints">
+      <div class="section-header"><h2 id="preprints">Preprints</h2>
+        <p class="publication-note">* indicates equal contribution.</p></div>
+      <table class="layout paper-list" role="presentation"><tbody>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/embodiverse.webp" alt="Robots, vehicles and industrial equipment work across a warehouse, a construction site and a harbor in the EmbodiVerse overview."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments</h3>
+          <div class="paper-authors" lang="en">Chengyang Li*, Bai Xu*, Chi Su*, Anqi Li, <strong>Haowen Sun</strong>, et al.</div>
+          <div class="paper-venue"><em>Technical Report</em>, 2026</div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2612.04362">[arXiv]</a> <a href="https://github.com/MirroS-Lab/EmbodiVerse">[Code]</a> <a href="https://embodiverse.github.io/">[Project Page]</a></div>
+          <p class="paper-summary">EmbodiVerse tests whether an agent can use unfamiliar robot bodies. Its 1,000 tasks span 143 embodiments, including settings where sensors or actuators fail.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/code-as-worlds.webp" alt="A ball on a ramp illustrates how an agent uses an executable scene representation for physical reasoning and video generation."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">Code as Worlds: Agentic Discovery of Executable World Representations for Physical Reasoning</h3>
+          <div class="paper-authors" lang="en"><a href="https://hanyang-21.github.io/">Hanyang Wang</a>, Yimo Cai, Weiliang Chen, <a href="https://chijw.github.io/">Jiawei Chi</a>, <strong>Haowen Sun</strong>, et al.</div>
+          <div class="paper-venue"><em>Technical Report</em>, 2026</div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2608.27549">[arXiv]</a> <a href="https://github.com/MirroS-Lab/Code-as-World">[Code]</a> <a href="https://mirros-lab.github.io/code-as-world/">[Project Page]</a> <a href="https://mirros.ai/blog/representing-physical-world">[Blog]</a></div>
+          <p class="paper-summary">We let an agent write programs that represent objects and their interactions in a scene. Running and revising these programs lets the agent test explanations of physical events.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/harnesseval.webp" alt="The HarnessEval-W overview shows how evaluation cases are constructed and routed to specialized agents."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">HarnessEval-W: Agentifying the Evaluation of Visual Worlds</h3>
+          <div class="paper-authors" lang="en">Weiliang Chen*, <strong>Haowen Sun*</strong>, Jun Gao*, <a href="https://chijw.github.io/">Jiawei Chi</a>, <a href="https://hanyang-21.github.io/">Hanyang Wang</a>, et al.</div>
+          <div class="paper-venue"><em>Technical Report</em>, 2026</div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2608.16859">[arXiv]</a> <a href="https://github.com/MirroS-Lab/HarnessEval-W">[Code]</a> <a href="https://mirros-lab.github.io/HarnessEval-W/">[Project Page]</a> <a href="https://mirros.ai/blog/harnesseval">[Blog]</a></div>
+          <p class="paper-summary">How can we tell where a generated world stops obeying physics? We break each evaluation question into tests that agents can run, and trace their verdict back to visual evidence.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/r2rdreamer.webp" alt="Original and augmented 3D observations of tabletop objects illustrate how R2RDreamer edits robot actions and observations together."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">R2RDreamer: 3D-aware Data Augmentation for Spatially-generalized 2D Manipulation Policies</h3>
+          <div class="paper-authors" lang="en"><a href="https://xuxw98.github.io/">Xiuwei Xu</a>*, <strong>Haowen Sun*</strong>, Angyuan Ma*, Yiwei Zhang, Zhenyu Wu, Xiaofeng Wang, Bingyao Yu, Zheng Zhu, <a href="https://scholar.google.com/citations?user=6a79aPwAAAAJ">Jie Zhou</a>, <a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/">Jiwen Lu</a></div>
+          <div class="paper-venue"><em>arXiv preprint</em>, 2026</div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2606.17040">[arXiv]</a> <a href="https://r2rdreamer.github.io/">[Project Page]</a></div>
+          <p class="paper-summary">We edit object positions and robot trajectories in 3D, then generate the corresponding video frames. A few real demonstrations can teach a robot to handle new spatial arrangements.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/ivgt.webp" alt="Unposed input views, explicit point geometry and an IVGT mesh are shown with rendered color, depth and surface normals."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">IVGT: Implicit Visual Geometry Transformer for Neural Scene Representation</h3>
+          <div class="paper-authors" lang="en">Yuqi Wu, Tianyu Hu, <a href="https://wzzheng.github.io/">Wenzhao Zheng</a>, Yuanhui Huang, <strong>Haowen Sun</strong>, <a href="https://scholar.google.com/citations?user=6a79aPwAAAAJ">Jie Zhou</a>, <a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/">Jiwen Lu</a></div>
+          <div class="paper-venue"><em>arXiv preprint</em>, 2026</div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2605.16258">[arXiv]</a> <a href="https://github.com/wzzheng/IVGT">[Code]</a> <a href="https://wzzheng.net/IVGT/">[Project Page]</a></div>
+          <p class="paper-summary">IVGT learns a continuous scene representation from images with unknown camera poses. Querying a position returns the geometry and color needed to recover surfaces and render new views.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/dreamcinema.webp" alt="A selected film shot and three characters are shown alongside camera and pose estimates and the resulting transferred shot."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">DreamCinema: Cinematic Transfer with Free Camera and 3D Character</h3>
+          <div class="paper-authors" lang="en">Weiliang Chen, <a href="https://liuff19.github.io/">Fangfu Liu</a>, Diankun Wu, <strong>Haowen Sun</strong>, <a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/">Jiwen Lu</a>, <a href="https://duanyueqi.github.io/">Yueqi Duan</a></div>
+          <div class="paper-venue"><em>arXiv preprint</em>, 2024</div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2408.12601">[arXiv]</a> <a href="https://github.com/THU-SI/DreamCinema">[Code]</a> <a href="https://liuff19.github.io/DreamCinema/">[Project Page]</a></div>
+          <p class="paper-summary">DreamCinema transfers character motion, camera movement, and the environment from a film shot to a new 3D character. These elements can be recombined into a new shot with an editable camera.</p>
+        </td>
+      </tr></tbody></table>
+    </section>
+    <section aria-labelledby="publications">
+      <div class="section-header"><h2 id="publications">Selected Publications</h2></div>
+      <table class="layout paper-list" role="presentation"><tbody>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/proxy3d.webp" alt="The Proxy3D teaser shows how video frames become 3D proxy tokens, how SpaceSpan is assembled, and how training progresses through spatial questions."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">Proxy3D: Efficient 3D Representations for Vision-Language Models via Semantic Clustering and Alignment</h3>
+          <div class="paper-authors" lang="en"><a href="https://github.com/Spacedreamer2384">Jerry Jiang</a>*, <strong>Haowen Sun*</strong>, <a href="https://gudovskiy.github.io/">Denis Gudovskiy</a>, Yohei Nakata, Tomoyuki Okuno, Kurt Keutzer, <a href="https://wzzheng.github.io/">Wenzhao Zheng</a></div>
+          <div class="paper-venue"><em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>)</em>, 2026</div>
+          <div class="paper-links"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Proxy3D_Efficient_3D_Representations_for_Vision-Language_Models_via_Semantic_Clustering_CVPR_2026_paper.html">[Paper]</a> <a href="https://arxiv.org/abs/2605.08064">[arXiv]</a> <a href="https://github.com/Spacedreamer2384/Proxy3D">[Code]</a> <a href="https://wzzheng.net/Proxy3D/">[Project Page]</a> <a href="https://huggingface.co/datasets/Spacewanderer8263/Proxy3D-SpaceSpan-318K">[Dataset]</a> <a href="https://huggingface.co/Spacewanderer8263/Proxy3D-8B">[Model]</a></div>
+          <p class="paper-summary">We group video features into a compact set of 3D proxies. A vision-language model can then use them to locate objects and answer questions about the space they share.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/robotag.webp" alt="Independent robot-state predictions are compared with the linked 2D and 3D branches of RoboTAG."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">RoboTAG: End-to-end Robot Configuration Estimation via Topological Alignment Graph</h3>
+          <div class="paper-authors" lang="en"><a href="https://liuyifan22.github.io/">Yifan Liu</a>, Fangneng Zhan, Wanhua Li, <strong>Haowen Sun</strong>, Katerina Fragkiadaki, Hanspeter Pfister</div>
+          <div class="paper-venue"><em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>)</em>, 2026</div>
+          <div class="paper-links"><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_RoboTAG_End-to-end_Robot_Pose_Estimation_via_Topological_Alignment_Graph_CVPR_2026_paper.pdf">[Paper]</a> <a href="https://arxiv.org/abs/2511.07717">[arXiv]</a> <a href="https://www.youtube.com/watch?v=lps74QxTy78">[Video]</a></div>
+          <p class="paper-summary">RoboTAG estimates a robot arm’s configuration from a single RGB image. Its graph aligns image features with the arm’s three-dimensional joint structure.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/reconx.webp" alt="Sparse views of a living room feed into video generation and multiview optimization, alongside a comparison of the reconstructed sofa."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">ReconX: Reconstruct Any Scene From Sparse Views With Video Diffusion Model</h3>
+          <div class="paper-authors" lang="en"><a href="https://liuff19.github.io/">Fangfu Liu</a>*, <a href="https://github.com/wenqsun">Wenqiang Sun</a>*, <a href="https://hanyang-21.github.io/">Hanyang Wang</a>*, <a href="https://yikaiw.github.io/">Yikai Wang</a>, <strong>Haowen Sun</strong>, <a href="https://jamesyjl.github.io/">Junliang Ye</a>, <a href="https://eejzhang.people.ust.hk/home.html">Jun Zhang</a>, <a href="https://duanyueqi.github.io/">Yueqi Duan</a></div>
+          <div class="paper-venue"><em>IEEE Transactions on Image Processing (<strong>TIP</strong>)</em>, 2026</div>
+          <div class="paper-links"><a href="https://doi.org/10.1109/TIP.2026.3666733">[Paper]</a> <a href="https://arxiv.org/abs/2408.16767">[arXiv]</a> <a href="https://github.com/THU-SI/ReconX">[Code]</a> <a href="https://liuff19.github.io/ReconX/">[Project Page]</a></div>
+          <p class="paper-summary">We turn sparse-view reconstruction into a video generation problem. A video diffusion model fills in missing views, which guide the reconstruction of a 3D scene.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/pointvdp.webp" alt="Multiple overlapping projections and one optimized projection of the same 3D point cloud illustrate the difference between view-independent and view-dependent projection."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">PointVDP: Learning View-Dependent Projection by Fireworks Rays for 3D Point Cloud Segmentation</h3>
+          <div class="paper-authors" lang="en"><a href="https://yangchenapril.github.io/">Yang Chen</a>, <a href="https://duanyueqi.github.io/">Yueqi Duan</a>, <strong>Haowen Sun</strong>, Ziwei Wang, <a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/">Jiwen Lu</a>, Yap-Peng Tan</div>
+          <div class="paper-venue"><em>Pattern Recognition</em>, 2026</div>
+          <div class="paper-links"><a href="https://doi.org/10.1016/j.patcog.2026.113313">[Paper]</a> <a href="https://arxiv.org/abs/2507.06618">[arXiv]</a></div>
+          <p class="paper-summary">We learn how to project a point cloud onto an image for semantic segmentation. The projection rays adapt to the geometry visible from each viewpoint, making better use of a single image per view.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/ambiguity-aware.webp" alt="A segmented 3D scene and its point-ambiguity map illustrate how the contrastive margin changes with the ambiguity of a point."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">Ambiguity-Aware Point Cloud Segmentation by Adaptive Margin Contrastive Learning</h3>
+          <div class="paper-authors" lang="en"><a href="https://yangchenapril.github.io/">Yang Chen</a>, <a href="https://duanyueqi.github.io/">Yueqi Duan</a>, <strong>Haowen Sun</strong>, <a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/">Jiwen Lu</a>, Yap-Peng Tan</div>
+          <div class="paper-venue"><em>IEEE Transactions on Multimedia (<strong>TMM</strong>)</em>, 2026</div>
+          <div class="paper-links"><a href="https://doi.org/10.1109/TMM.2025.3623494">[Paper]</a> <a href="https://arxiv.org/abs/2507.06592">[arXiv]</a> <a href="https://github.com/YangChenApril/AMContrast3D">[Code]</a></div>
+          <p class="paper-summary">Points near an object boundary can be hard to label even by hand. We estimate that ambiguity and adjust the contrastive training margin for each point.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/forgetting.webp" alt="Perplexity and memory curves for difficult training samples compare periodic replay with runs of one, three, ten and one hundred epochs."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">Exploring Forgetting in Large Language Model Pre-Training</h3>
+          <div class="paper-authors" lang="en">Chonghua Liao, Ruobing Xie, Xingwu Sun, <strong>Haowen Sun</strong>, Zhanhui Kang</div>
+          <div class="paper-venue"><em>Annual Meeting of the Association for Computational Linguistics (<strong>ACL</strong>)</em>, 2025</div>
+          <div class="paper-links"><a href="https://aclanthology.org/2025.acl-long.105/">[Paper]</a></div>
+          <p class="paper-summary">We track how language models lose knowledge about entities during pre-training. Entity-level measurements reveal forgetting that perplexity can miss and help evaluate ways to retain that knowledge.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/mirageroom.webp" alt="Straight and curved projection rays are shown beside views of the same room at four curvature settings."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">MirageRoom: 3D Scene Segmentation with 2D Pre-trained Models by Mirage Projection</h3>
+          <div class="paper-authors" lang="en"><strong>Haowen Sun</strong>, <a href="https://duanyueqi.github.io/">Yueqi Duan</a>, Juncheng Yan, <a href="https://liuyifan22.github.io/">Yifan Liu</a>, <a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/">Jiwen Lu</a></div>
+          <div class="paper-venue"><em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>)</em>, 2024 <strong class="paper-award">(Highlight)</strong></div>
+          <div class="paper-links"><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Sun_MirageRoom_3D_Scene_Segmentation_with_2D_Pre-trained_Models_by_Mirage_CVPR_2024_paper.html">[Paper]</a></div>
+          <p class="paper-summary">Inspired by the way light bends in a mirage, we curve projection rays to reveal occluded points. This lets a 2D model label more of a 3D room.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/make-your-3d.webp" alt="A kingfisher reference photo and three generated views each of the bird wearing a top hat and in flight."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">Make-Your-3D: Fast and Consistent Subject-Driven 3D Content Generation</h3>
+          <div class="paper-authors" lang="en"><a href="https://liuff19.github.io/">Fangfu Liu</a>, <a href="https://hanyang-21.github.io/">Hanyang Wang</a>, Weiliang Chen, <strong>Haowen Sun</strong>, <a href="https://duanyueqi.github.io/">Yueqi Duan</a></div>
+          <div class="paper-venue"><em>European Conference on Computer Vision (<strong>ECCV</strong>)</em>, 2024</div>
+          <div class="paper-links"><a href="https://arxiv.org/abs/2403.09625">[Paper]</a> <a href="https://github.com/THU-SI/Make-Your-3D">[Code]</a> <a href="https://liuff19.github.io/Make-Your-3D/">[Project Page]</a></div>
+          <p class="paper-summary">Given a reference photograph and a text description, we generate a personalized 3D asset. The method preserves the subject’s appearance while keeping its geometry consistent across views.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/crosspoints.webp" alt="An airplane point cloud illustrates how global porous sampling changes the density of the sampled points."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">Learning Cross-Attention Point Transformer With Global Porous Sampling</h3>
+          <div class="paper-authors" lang="en"><a href="https://duanyueqi.github.io/">Yueqi Duan</a>, <strong>Haowen Sun</strong>, Juncheng Yan, <a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/">Jiwen Lu</a>, <a href="https://scholar.google.com/citations?user=6a79aPwAAAAJ">Jie Zhou</a></div>
+          <div class="paper-venue"><em>IEEE Transactions on Image Processing (<strong>TIP</strong>)</em>, 2024</div>
+          <div class="paper-links"><a href="https://doi.org/10.1109/TIP.2024.3486612">[Paper]</a></div>
+          <p class="paper-summary">CrossPoints samples complementary subsets of a point cloud and applies cross-attention between them. Varying the sampling pattern exposes geometric relationships that a single downsampled cloud can miss.</p>
+        </td>
+      </tr>
+      <tr class="paper-row">
+        <td class="paper-thumbnail"><img loading="lazy" width="704" height="320" src="assets/video-saliency.webp" alt="Two timelines compare estimating saliency in the current frame and forecasting it in a future frame as the camera moves."></td>
+        <td class="paper-details">
+          <h3 class="papertitle" lang="en">Video Saliency Forecasting Transformer</h3>
+          <div class="paper-authors" lang="en">Cheng Ma, <strong>Haowen Sun</strong>, Yongming Rao, <a href="https://scholar.google.com/citations?user=6a79aPwAAAAJ">Jie Zhou</a>, <a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/">Jiwen Lu</a></div>
+          <div class="paper-venue"><em>IEEE Transactions on Circuits and Systems for Video Technology (<strong>TCSVT</strong>)</em>, 2022</div>
+          <div class="paper-links"><a href="https://doi.org/10.1109/TCSVT.2022.3172971">[Paper]</a></div>
+          <p class="paper-summary">We forecast where viewers will look in future video frames using only the frames observed so far. A transformer models the spatial and temporal cues that precede shifts of attention.</p>
+        </td>
+      </tr></tbody></table>
+    </section>
+    <section class="list-section" aria-labelledby="honors"><h2 id="honors">Honors and Awards</h2><ul class="honors-list">
+      <li><strong>Comprehensive Excellence Scholarship</strong>, Department of Automation, Tsinghua University, 2026</li>
+      <li><strong>Dengfeng Fund</strong>, Tsinghua University, 2024</li>
+      <li><strong>Comprehensive Excellence Scholarship</strong>, Department of Automation, Tsinghua University, 2023 and 2024</li>
+      <li><strong>Outstanding Graduate</strong>, Beijing & Department of Automation, Tsinghua University, 2022</li>
+      <li><strong>National Scholarship</strong>, China, 2021</li>
+      <li><strong>Academic Excellence Award</strong>, Department of Automation, Tsinghua University, 2019 and 2020</li></ul></section>
+    <section class="list-section" aria-labelledby="academic-services">
+      <h2 id="academic-services">Academic Services</h2>
+      <ul class="honors-list">
+        <li><strong>Journal Reviewer</strong>, T-IP, T-MM, T-CSVT, PR.</li>
+        <li><strong>Conference Reviewer</strong>, CVPR, ICCV, NeurIPS, ICLR, BMVC.</li>
+      </ul>
+    </section>
+    <footer><a href="https://jonbarron.info/">Website Template</a></footer>
+  </main>
+</body>
+</html>
