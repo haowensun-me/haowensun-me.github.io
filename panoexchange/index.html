@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State</title>
+<meta name="description" content="PanoExchange jointly generates consistent multi-agent perspective videos and a shared panoramic video through geometry-guided bidirectional feature exchange.">
+<meta property="og:title" content="PanoExchange: One shared world across moving viewpoints"><meta property="og:description" content="Consistent multi-agent world modeling with a shared panoramic state."><meta property="og:image" content="static/images/fig_teaser.webp"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#6555a5">
+<link rel="icon" href="static/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="static/css/style.css"><script src="static/js/data.js" defer></script><script src="static/js/main.js" defer></script><script src="static/js/comparison.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main navigation"><div class="nav-inner"><a class="wordmark" href="#top">PanoExchange</a><div class="nav-links"><a href="#video">Demo</a><a href="#method">Method</a><a href="#showcase">Visuals</a><a href="#results">Results</a></div></div></nav>
+<header class="hero" id="top"><div class="hero-inner"><h1><span class="title-line"><span class="project">PanoExchange</span>: Consistent Multi-Agent World Modeling</span> <span class="title-line">with a Shared Panoramic State</span></h1>
+<p class="authors"><span class="author"><a href="https://haowensun-me.github.io/" target="_blank" rel="noopener noreferrer">Haowen Sun</a><sup>1,*</sup></span>, <span class="author">Yiwei Zhang<sup>1,*</sup></span>, <span class="author">Ruian Zeng<sup>1</sup></span>, <span class="author"><a href="https://yanran-zhang.github.io/" target="_blank" rel="noopener noreferrer">Yanran Zhang</a><sup>1</sup></span>, <span class="author"><a href="https://wzzheng.net/" target="_blank" rel="noopener noreferrer">Wenzhao Zheng</a><sup>2</sup></span>, <span class="author"><a href="https://www.au.tsinghua.edu.cn/en/info/1078/3196.htm" target="_blank" rel="noopener noreferrer">Jie Zhou</a><sup>1</sup></span>, <span class="author"><a href="https://vinuni.edu.vn/people/tan-yap-peng/" target="_blank" rel="noopener noreferrer">Yap-Peng Tan</a><sup>3</sup></span>, <span class="author"><a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/" target="_blank" rel="noopener noreferrer">Jiwen Lu</a><sup>1,†</sup></span></p>
+<p class="affiliations"><span><sup>1</sup> <a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener">Tsinghua University</a></span><span><sup>2</sup> <a href="https://www.berkeley.edu/" target="_blank" rel="noopener">University of California, Berkeley</a></span><span><sup>3</sup> <a href="https://vinuni.edu.vn/" target="_blank" rel="noopener">VinUniversity</a></span></p><p class="author-notes"><sup>*</sup> Equal contribution &nbsp; <sup>†</sup> Corresponding author</p>
+<nav class="resources" aria-label="Project resources">
+<a class="resource resource-primary" href="static/files/PanoExchange.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Paper</span></a>
+<a class="resource" href="#main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2Q3.5 12 12 22Q20.5 12 12 2Z"/></svg><span>Project Page</span></a>
+<a class="resource" href="https://github.com/sunboy0617/PanoExchange" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 19c-4.3 1.3-4.3-2.2-6-2.7M16 22v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.9a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-4 1.5a13.4 13.4 0 0 0-7.3 0C5.6.6 4.4 1 4.4 1a5 5 0 0 0-.1 3.7 5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.2 6.6 6.2 6.9a3.4 3.4 0 0 0-.9 2.7V22"/></svg><span>Code</span></a>
+<button class="resource pending" type="button" aria-disabled="true" aria-describedby="dataset-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5c0 1.93-3.58 3.5-8 3.5S4 7.43 4 5.5 7.58 2 12 2s8 1.57 8 3.5Zm0 0v13c0 1.93-3.58 3.5-8 3.5s-8-1.57-8-3.5v-13M4 12c0 1.93 3.58 3.5 8 3.5s8-1.57 8-3.5"/></svg><span>Dataset</span><span role="tooltip" id="dataset-hint">Coming soon</span></button>
+</nav>
+</div></header>
+<main id="main"><section class="section teaser-section" aria-label="Project overview"><div class="container"><figure class="teaser"><img src="static/images/fig_teaser.webp" alt="Two agents explore a shared environment; panoramic generation connects their blue and purple camera trajectories." fetchpriority="high"><figcaption><strong>One shared world across moving viewpoints.</strong> PanoExchange jointly generates agents’ perspective videos and a shared panoramic video. Bidirectional feature exchange connects local observations through an evolving, global scene state.</figcaption></figure></div></section>
+<section class="section alt" id="abstract"><div class="container narrow"><h2 class="center">Abstract</h2><p class="abstract">Multi-agent world models aim to generate consistent observations of a shared, evolving environment from different viewpoints. However, the limited coverage of individual perspective views makes it difficult to maintain global consistency across agents even with plausible prediction for individual views. Our key insight is to reformulate multi-agent generation as joint prediction conditioned on an explicit shared scene state, and we argue that panoramic video is suitable since it provides context in all viewing directions while retaining the 2D frame structure used by pretrained video generators. Based on this insight, we present <strong>PanoExchange</strong>, a two-stage framework for joint panoramic and perspective video generation. We first use depth-guided scene alignment to project the initial observations into a sparse panorama and complete it to initialize the shared panoramic state. Conditioned on this initialization, we perform joint generation, where we propose PanoExchange Attention for bidirectional feature exchange based on geometry-guided token correspondence, allowing the perspective streams to contribute local evidence and read evolving panoramic context during joint generation. We further construct PanoXAgent dataset through an agentic pipeline, pairing synchronized perspective and panoramic videos with camera poses, actions, and text annotations across three difficulty levels of trajectory. Both quantitative and qualitative results, together with ablation studies, demonstrate the effectiveness of PanoExchange in generating high-quality multi-agent videos with consistent scene evolution.</p></div></section>
+<section class="section" id="video"><div class="container"><h2>Demo</h2><video class="video-main" controls playsinline preload="none" poster="static/images/video-poster.png"><source src="static/videos/overview.mp4" type="video/mp4"><track kind="captions" src="static/videos/overview.vtt" srclang="en" label="English">Your browser does not support embedded video. <a href="static/videos/overview.mp4">Download the video.</a></video></div></section>
+<section class="section alt" id="method">
+  <div class="container">
+    <h2>Method Overview</h2>
+    <p class="abstract narrow section-copy"><strong>PanoExchange</strong> uses depth and camera poses to project the agents’ initial views onto a shared panorama, then fills in the unseen regions. As the videos evolve, PanoExchange Attention exchanges features between each view and the panorama at matching 3D locations.</p>
+    <figure class="figure"><button class="zoom" type="button" aria-label="Enlarge: PanoExchange two-stage architecture and geometry-guided attention"><img src="static/images/fig_pipeline.webp" alt="PanoExchange two-stage architecture and geometry-guided attention" loading="lazy" decoding="async"></button></figure>
+    <figure class="figure"><button class="zoom" type="button" aria-label="Enlarge: Input perspective images, sparse projected panorama, and completed panorama"><img src="static/images/fig_panoimg.webp" alt="Input perspective images, sparse projected panorama, and completed panorama" loading="lazy" decoding="async"></button></figure>
+    <div class="method-dataset">
+      <h3>PanoXAgent Dataset</h3>
+      <p class="abstract narrow section-copy"><strong>PanoXAgent</strong> pairs synchronized perspective and panoramic videos with camera trajectories, actions, and captions. We collected 21,690 training samples in CARLA and SimWorld across three levels of camera motion, from aligned paths (L1) to independent turns (L2) and diverging viewpoints (L3).</p>
+      <figure class="figure"><button class="zoom" type="button" aria-label="Enlarge: PanoXAgent construction from scenario and trajectory sampling through rendering, validation, captioning, and action annotation"><img src="static/images/fig_data_pipeline.webp" alt="PanoXAgent construction from scenario and trajectory sampling through rendering, validation, captioning, and action annotation" loading="lazy" decoding="async"></button></figure>
+    </div>
+  </div>
+</section>
+<section class="section" id="showcase">
+  <div class="container">
+    <h2>Visual Results</h2>
+    <p class="abstract narrow section-copy">Each selected clip pairs a shared panorama with synchronized views from two to four agents. Follow the same landmarks across camera angles as the agents move.</p>
+    <div class="case-select" id="case-select" role="group" aria-label="Select a generation example"></div>
+    <div class="viewer">
+      <div class="streams" id="streams"></div>
+      <div class="transport">
+        <button type="button" class="button primary" id="play" disabled>Play all</button>
+        <button type="button" class="button" id="restart" disabled>Restart</button>
+        <input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Synchronized video timeline" disabled>
+        <output id="time"></output>
+      </div>
+      <div class="viewer-status" id="viewer-status" role="status"></div>
+    </div>
+    <div id="comparison" aria-labelledby="comparison-title" role="region">
+      <h3 id="comparison-title">Method Comparison</h3>
+      <p class="abstract narrow section-copy">Drag the divider to compare unenhanced outputs from the same camera at the same moment.</p>
+      <div id="comparison-scenes" class="case-select" role="group" aria-label="Comparison scene"></div>
+      <div class="viewer">
+        <div class="wipe">
+          <canvas width="832" height="480" aria-label="Synchronized method comparison"></canvas>
+          <input id="divider" type="range" min="0" max="100" value="50" aria-label="Comparison divider">
+          <div class="split-line" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6m6-12 6 6-6 6"/></svg></span></div>
+          <span class="wipe-label baseline"></span>
+          <span class="wipe-label proposed">PanoExchange</span>
+          <div class="wipe-status" role="status"></div>
+        </div>
+        <div class="comparison-controls">
+          <div class="compare-playback">
+            <button type="button" id="compare-play" aria-label="Play comparison" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+            </button>
+            <input type="range" id="compare-time" min="0" step="1" value="0" aria-label="Comparison frame" disabled>
+            <span id="compare-clock"></span>
+          </div>
+          <div class="compare-options">
+            <label class="compare-method"><select aria-label="Comparison method"></select></label>
+            <div class="compare-view">Agent <div id="compare-agents" role="group" aria-label="Camera view"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figure class="figure"><button class="zoom" type="button" aria-label="Enlarge: Two synchronized cases showing agents and panoramic video across six times"><img src="static/images/fig_povandpano.webp" alt="Two synchronized cases showing agents and panoramic video across six times" loading="lazy" decoding="async"></button></figure>
+    <figure class="figure"><button class="zoom" type="button" aria-label="Enlarge: MultiWorld, Solaris, Gamma-World, PanoExchange, and ground-truth video frame comparison"><img src="static/images/fig_comparison.webp" alt="MultiWorld, Solaris, Gamma-World, PanoExchange, and ground-truth video frame comparison" loading="lazy" decoding="async"></button></figure>
+  </div>
+</section>
+<section class="section alt" id="results">
+  <div class="container">
+    <h2>Quantitative Results</h2>
+    <p class="abstract narrow section-copy">In two-agent tests, <strong>PanoExchange</strong> ranks first on all five metrics at every motion level. <span id="level-summary" aria-live="polite">On L3, its PSNR is 1.33 dB higher and its FVD is 70.6% lower than Gamma-World’s.</span></p>
+    <div class="results-part">
+      <div class="results-header">
+        <h3>Two-Agent Video Generation</h3>
+        <div class="result-controls" role="group" aria-label="Trajectory difficulty"><button class="level" type="button" aria-controls="main-results" data-level="L1" aria-pressed="false">L1 · Aligned</button><button class="level" type="button" aria-controls="main-results" data-level="L2" aria-pressed="false">L2 · Curved</button><button class="level" type="button" aria-controls="main-results" data-level="L3" aria-pressed="true">L3 · Diverging</button></div>
+      </div>
+      <div id="main-results"><div class="table-wrap" role="region" aria-label="Two-agent quantitative results" tabindex="0"><table class="scores quality"><colgroup><col class="method-col"></colgroup><colgroup span="5"></colgroup><thead><tr><th class="method" scope="col">Method</th><th scope="col">PSNR <span class="direction">↑</span></th><th scope="col">SSIM <span class="direction">↑</span></th><th scope="col">LPIPS <span class="direction">↓</span></th><th scope="col">FID <span class="direction">↓</span></th><th scope="col">FVD <span class="direction">↓</span></th></tr></thead><tbody><tr><th class="method" scope="row">MultiWorld</th><td>14.41</td><td>0.3845</td><td>0.4876</td><td>14.32</td><td>148.66</td></tr><tr><th class="method" scope="row">Solaris</th><td>16.44</td><td>0.4439</td><td>0.4398</td><td>33.91</td><td>296.16</td></tr><tr><th class="method" scope="row">Gamma-World</th><td>16.87</td><td>0.4934</td><td>0.4398</td><td>19.04</td><td>143.75</td></tr><tr class="ours"><th class="method" scope="row">PanoExchange</th><td>18.20</td><td>0.5332</td><td>0.3056</td><td>10.30</td><td>42.28</td></tr></tbody></table></div></div>
+    </div>
+    <div class="results-part">
+      <h3>Generalization to More Agents</h3>
+      <div class="table-wrap" role="region" aria-label="Three- and four-agent results" tabindex="0"><table class="scores agents"><colgroup><col class="count-col"><col class="method-col"></colgroup><colgroup span="5"></colgroup><thead><tr><th scope="col" class="agent-count">Agents</th><th class="method" scope="col">Method</th><th scope="col">PSNR <span class="direction">↑</span></th><th scope="col">SSIM <span class="direction">↑</span></th><th scope="col">LPIPS <span class="direction">↓</span></th><th scope="col">FID <span class="direction">↓</span></th><th scope="col">FVD <span class="direction">↓</span></th></tr></thead><tbody><tr><th scope="rowgroup" class="agent-count" rowspan="2">3</th><th class="method" scope="row"><span class="mobile-count">3 agents </span>Gamma-World</th><td>13.454</td><td>0.3372</td><td>0.5939</td><td>45.62</td><td>467.04</td></tr><tr class="ours"><th class="method" scope="row"><span class="mobile-count">3 agents </span>PanoExchange</th><td>15.161</td><td>0.3969</td><td>0.4291</td><td>25.06</td><td>150.03</td></tr></tbody><tbody><tr><th scope="rowgroup" class="agent-count" rowspan="2">4</th><th class="method" scope="row"><span class="mobile-count">4 agents </span>Gamma-World</th><td>14.139</td><td>0.3595</td><td>0.5874</td><td>46.97</td><td>429.14</td></tr><tr class="ours"><th class="method" scope="row"><span class="mobile-count">4 agents </span>PanoExchange</th><td>15.610</td><td>0.4195</td><td>0.4180</td><td>23.02</td><td>100.87</td></tr></tbody></table></div>
+    </div>
+    <div class="results-part">
+      <h3>Consistency in Jointly Visible Regions</h3>
+      <div class="table-wrap" role="region" aria-label="Overlap and reprojection consistency" tabindex="0"><table class="scores consistency"><colgroup><col class="method-col"></colgroup><colgroup span="2"></colgroup><colgroup span="3"></colgroup><thead><tr><th class="method" scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">Overlap</th><th scope="colgroup" colspan="3">Reprojection</th></tr><tr><th scope="col">PSNR <span class="direction">↑</span></th><th scope="col">SSIM <span class="direction">↑</span></th><th scope="col">PSNR <span class="direction">↑</span></th><th scope="col">SSIM <span class="direction">↑</span></th><th scope="col">MAE <span class="direction">↓</span></th></tr></thead><tbody><tr><th class="method" scope="row">MultiWorld</th><td>14.91</td><td>0.403</td><td>14.88</td><td>0.430</td><td>0.136</td></tr><tr><th class="method" scope="row">Solaris</th><td>15.54</td><td>0.438</td><td>16.01</td><td>0.500</td><td>0.118</td></tr><tr><th class="method" scope="row">Gamma-World</th><td>15.22</td><td>0.456</td><td>15.22</td><td>0.528</td><td>0.135</td></tr><tr class="ours"><th class="method" scope="row">PanoExchange</th><td>16.94</td><td>0.488</td><td>16.52</td><td>0.537</td><td>0.104</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="citation" aria-labelledby="citation-title">
+  <div class="container narrow">
+    <h2 id="citation-title">Citation</h2>
+    <pre class="bibtex"><code>@article{panoexchange,
+  title   = {{PanoExchange}: Consistent Multi-Agent World Modeling with a Shared Panoramic State},
+  author  = {Sun, Haowen and Zhang, Yiwei and Zeng, Ruian and Zhang, Yanran and
+             Zheng, Wenzhao and Zhou, Jie and Tan, Yap-Peng and Lu, Jiwen},
+  journal = {arXiv preprint arXiv:2612.xxxxx},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <p>© 2026 PanoExchange Project <span class="footer-divider">·</span> <span class="footer-affiliations">Tsinghua&nbsp;University, UC&nbsp;Berkeley, VinUniversity</span></p>
+  <p class="footer-sub">Consistent Multi-Agent World Modeling with a Shared Panoramic State</p>
+</footer>
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged research figure">
+  <button class="button close" type="button">Close</button>
+  <img alt="">
+</dialog>
+</body></html>

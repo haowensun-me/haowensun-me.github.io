@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:00.328 --> 00:00:06.142
+PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State.
+
+2
+00:00:07.078 --> 00:00:09.668
+Two agents move through the same street.
+
+3
+00:00:09.802 --> 00:00:12.442
+Each camera sees only part of it.
+
+4
+00:00:12.748 --> 00:00:14.985
+If their views are generated separately,
+
+5
+00:00:14.985 --> 00:00:17.400
+they can disagree about what's around the corner.
+
+6
+00:00:18.148 --> 00:00:22.325
+We generate a shared panoramic video alongside the agent views,
+
+7
+00:00:22.498 --> 00:00:24.612
+giving them a common visual reference.
+
+8
+00:00:25.105 --> 00:00:28.245
+We project the first views into a sparse panorama,
+
+9
+00:00:28.430 --> 00:00:30.867
+then fill in the unseen regions.
+
+10
+00:00:31.578 --> 00:00:33.705
+Geometry guides the exchange.
+
+11
+00:00:33.852 --> 00:00:35.955
+Agents contribute local evidence,
+
+12
+00:00:35.990 --> 00:00:38.105
+and read shared context back.
+
+13
+00:00:40.195 --> 00:00:42.010
+When Agent B turns the corner,
+
+14
+00:00:42.245 --> 00:00:44.410
+the same arch comes into view.
+
+15
+00:00:44.558 --> 00:00:47.110
+The two cameras see it from different angles.
+
+16
+00:00:49.845 --> 00:00:52.272
+From initial views and text prompts,
+
+17
+00:00:52.408 --> 00:00:56.022
+we generate the agent videos and a shared panorama.
+
+18
+00:01:14.835 --> 00:01:17.188
+We also show an indoor theater scene.
+
+19
+00:01:22.960 --> 00:01:26.662
+The same framework also generates three agent views.
+
+20
+00:01:31.048 --> 00:01:34.375
+And four agent views, together with the panorama.
+
+21
+00:01:46.908 --> 00:01:49.822
+We measure video quality and cross-view agreement.
+
+22
+00:01:51.010 --> 00:01:55.588
+PanoExchange achieves higher PSNR at all three levels.
+
+23
+00:01:56.740 --> 00:01:59.518
+FVD is lower at every level.
+
+24
+00:01:59.665 --> 00:02:04.168
+On L3, it's about 71% below the best baseline.
+
+25
+00:02:05.720 --> 00:02:07.435
+In jointly visible regions,
+
+26
+00:02:07.608 --> 00:02:09.955
+we get higher overlap PSNR,
+
+27
+00:02:09.955 --> 00:02:11.710
+and lower reprojection error.
+
