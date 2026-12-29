@@ -59,7 +59,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #9684
 @media(prefers-reduced-motion:reduce){.resource:hover{transform:none}}
 .button{border:1px solid var(--line);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 17px;color:var(--ink);background:#f4f5f8;font-size:15px;font-weight:550;line-height:1.6}
 .button:hover{background:#e9e6f3;text-decoration:none;border-color:#c7bddf}
-.button.primary{background:var(--accent);color:white;border-color:var(--accent)}
 .button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7}
 .release{margin:16px 0 0;font-size:13px;color:var(--muted)}
 .section{padding:67px 24px}
@@ -86,22 +85,6 @@ p{margin:0 0 18px}
 .chip{border:1px solid var(--line);border-radius:7px;background:white;color:#596171;font-size:14px;padding:8px 13px;line-height:1.4}
 .chip[aria-pressed=true]{color:var(--accent);background:var(--purple);border-color:#b6a8d5;font-weight:650}
 .viewer{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white}
-.streams{background:#12151d;padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stream{position:relative;margin:0;min-width:0;background:#171b24;border-radius:5px;overflow:hidden}
-.stream.pano{grid-column:1/-1;max-width:780px;width:100%;margin:0 auto}
-.stream video{display:block;width:100%;aspect-ratio:1248/720;object-fit:contain}
-.stream.pano video{aspect-ratio:2/1}
-.stream figcaption{position:absolute;left:10px;top:10px;color:white;background:#161825d9;border:1px solid #ffffff26;padding:3px 9px;font-size:13px;border-radius:5px;z-index:1}
-.stream[data-view=a] figcaption{border-left:3px solid #6c9df1}
-.stream[data-view=b] figcaption{border-left:3px solid #bb99e9}
-.stream[data-view=c] figcaption{border-left:3px solid #79c6ad}
-.stream[data-view=d] figcaption{border-left:3px solid #e0b57f}
-.transport{padding:15px 20px;display:flex;align-items:center;gap:14px}
-.transport input{flex:1;min-width:40px;accent-color:var(--accent)}
-.transport output{font:13px ui-monospace,monospace;white-space:nowrap}
-.transport .button{font-size:14px;padding:6px 13px;min-width:85px}
-.viewer-status:empty{display:none}
-.viewer-status{font-size:14px;color:var(--muted);padding:0 20px 14px;margin:0}
 .figure{margin:26px 0 0}
 .figure:last-child{margin-bottom:0}
 .figure button{background:white;border:1px solid var(--line);border-radius:10px;padding:16px;width:100%;display:block;cursor:zoom-in}
@@ -236,16 +219,12 @@ p{margin:0 0 18px}
 .contributions{margin-top:35px}
 .abstract{text-align:left}
 h2{font-size:28px}
-.streams{padding:8px;gap:8px}
-.stream figcaption{font-size:11px;left:5px;top:5px;padding:2px 6px}
-.transport{padding:12px;gap:8px;flex-wrap:wrap}
-.transport output{font-size:12px}
 .figure button{padding:8px}
 .nav .wordmark{font-size:16px}
 .nav-links{font-size:13px}
 .chip{font-size:13px}
 .figure{margin:20px 0 0}
-.viewer-status{font-size:13px}}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 *{transition:none!important}}
 
@@ -270,19 +249,13 @@ main h2{text-align:center}
 @media(max-width:760px){
   .case-select{margin:18px 0 16px;gap:6px}
   .case-select .chip{padding:7px 10px}
-  .transport input{order:1;flex-basis:100%}
-  .transport output{margin-left:auto}
 }
 @media(max-width:370px){
   .nav-inner{flex-direction:column;gap:2px;justify-content:center}
-  .transport{padding:10px;gap:6px}
-  .transport .button{min-width:0;padding:6px 9px}
-  .transport output{font-size:11px}
 }
 
 /* Both sides of the wipe share one 15 fps video frame. */
-#comparison{max-width:900px;margin:52px auto 40px}
-#comparison h3{text-align:center;font-size:26px;letter-spacing:-.5px;margin-bottom:14px}
+#comparison{max-width:900px;margin:0 auto 40px}
 #comparison .section-copy{text-align:center;text-wrap:balance}
 #comparison .viewer{box-shadow:0 5px 22px #20263109}
 .wipe{--split:50%;position:relative;overflow:hidden;background:#12151d;isolation:isolate;user-select:none}
@@ -320,8 +293,7 @@ main h2{text-align:center}
 #compare-agents button{border:0;background:transparent;color:#414858;min-width:34px;height:31px;border-radius:5px;font-weight:600}
 #compare-agents button[aria-pressed=true]{background:var(--accent);color:white}
 @media(max-width:760px){
-  #comparison{margin:38px auto 30px}
-  #comparison h3{font-size:23px}
+  #comparison{margin-bottom:30px}
   #comparison-scenes{display:grid;grid-template-columns:1fr 1fr}
   #comparison-scenes .chip{font-size:13px;line-height:1.25;padding:7px 4px;min-height:40px}
   .comparison-controls{flex-direction:column;align-items:stretch;padding:12px;gap:10px}

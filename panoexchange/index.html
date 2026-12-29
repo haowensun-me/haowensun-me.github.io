@@ -3,10 +3,10 @@
 <title>PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State</title>
 <meta name="description" content="PanoExchange jointly generates consistent multi-agent perspective videos and a shared panoramic video through geometry-guided bidirectional feature exchange.">
 <meta property="og:title" content="PanoExchange: One shared world across moving viewpoints"><meta property="og:description" content="Consistent multi-agent world modeling with a shared panoramic state."><meta property="og:image" content="static/images/fig_teaser.webp"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#6555a5">
-<link rel="icon" href="static/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="static/css/style.css"><script src="static/js/data.js" defer></script><script src="static/js/main.js" defer></script><script src="static/js/comparison.js" defer></script></head>
+<link rel="icon" href="static/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="static/css/style.css?v=2"><script src="static/js/data.js" defer></script><script src="static/js/main.js?v=2" defer></script><script src="static/js/comparison.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><nav class="nav" aria-label="Main navigation"><div class="nav-inner"><a class="wordmark" href="#top">PanoExchange</a><div class="nav-links"><a href="#video">Demo</a><a href="#method">Method</a><a href="#showcase">Visuals</a><a href="#results">Results</a></div></div></nav>
 <header class="hero" id="top"><div class="hero-inner"><h1><span class="title-line"><span class="project">PanoExchange</span>: Consistent Multi-Agent World Modeling</span> <span class="title-line">with a Shared Panoramic State</span></h1>
-<p class="authors"><span class="author"><a href="https://haowensun-me.github.io/" target="_blank" rel="noopener noreferrer">Haowen Sun</a><sup>1,*</sup></span>, <span class="author">Yiwei Zhang<sup>1,*</sup></span>, <span class="author">Ruian Zeng<sup>1</sup></span>, <span class="author"><a href="https://yanran-zhang.github.io/" target="_blank" rel="noopener noreferrer">Yanran Zhang</a><sup>1</sup></span>, <span class="author"><a href="https://wzzheng.net/" target="_blank" rel="noopener noreferrer">Wenzhao Zheng</a><sup>2</sup></span>, <span class="author"><a href="https://www.au.tsinghua.edu.cn/en/info/1078/3196.htm" target="_blank" rel="noopener noreferrer">Jie Zhou</a><sup>1</sup></span>, <span class="author"><a href="https://vinuni.edu.vn/people/tan-yap-peng/" target="_blank" rel="noopener noreferrer">Yap-Peng Tan</a><sup>3</sup></span>, <span class="author"><a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/" target="_blank" rel="noopener noreferrer">Jiwen Lu</a><sup>1,†</sup></span></p>
+<p class="authors"><span class="author"><a href="https://haowensun-me.github.io/" target="_blank" rel="noopener noreferrer">Haowen Sun</a><sup>1,*</sup></span>, <span class="author">Yiwei Zhang<sup>1,*</sup></span>, <span class="author">Ruian Zeng<sup>1</sup></span>, <span class="author"><a href="https://yanran-zhang.github.io/" target="_blank" rel="noopener noreferrer">Yanran Zhang</a><sup>1</sup></span>, <span class="author"><a href="https://wzzheng.net/" target="_blank" rel="noopener noreferrer">Wenzhao Zheng</a><sup>1,2</sup></span>, <span class="author"><a href="https://www.au.tsinghua.edu.cn/en/info/1078/3196.htm" target="_blank" rel="noopener noreferrer">Jie Zhou</a><sup>1</sup></span>, <span class="author"><a href="https://vinuni.edu.vn/people/tan-yap-peng/" target="_blank" rel="noopener noreferrer">Yap-Peng Tan</a><sup>3</sup></span>, <span class="author"><a href="https://ivg.au.tsinghua.edu.cn/jiwen_lu/" target="_blank" rel="noopener noreferrer">Jiwen Lu</a><sup>1,†</sup></span></p>
 <p class="affiliations"><span><sup>1</sup> <a href="https://www.tsinghua.edu.cn/" target="_blank" rel="noopener">Tsinghua University</a></span><span><sup>2</sup> <a href="https://www.berkeley.edu/" target="_blank" rel="noopener">University of California, Berkeley</a></span><span><sup>3</sup> <a href="https://vinuni.edu.vn/" target="_blank" rel="noopener">VinUniversity</a></span></p><p class="author-notes"><sup>*</sup> Equal contribution &nbsp; <sup>†</sup> Corresponding author</p>
 <nav class="resources" aria-label="Project resources">
 <a class="resource resource-primary" href="static/files/PanoExchange.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Paper</span></a>
@@ -34,20 +34,7 @@
 <section class="section" id="showcase">
   <div class="container">
     <h2>Visual Results</h2>
-    <p class="abstract narrow section-copy">Each selected clip pairs a shared panorama with synchronized views from two to four agents. Follow the same landmarks across camera angles as the agents move.</p>
-    <div class="case-select" id="case-select" role="group" aria-label="Select a generation example"></div>
-    <div class="viewer">
-      <div class="streams" id="streams"></div>
-      <div class="transport">
-        <button type="button" class="button primary" id="play" disabled>Play all</button>
-        <button type="button" class="button" id="restart" disabled>Restart</button>
-        <input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Synchronized video timeline" disabled>
-        <output id="time"></output>
-      </div>
-      <div class="viewer-status" id="viewer-status" role="status"></div>
-    </div>
-    <div id="comparison" aria-labelledby="comparison-title" role="region">
-      <h3 id="comparison-title">Method Comparison</h3>
+    <div id="comparison" aria-label="Method Comparison" role="region">
       <p class="abstract narrow section-copy">Drag the divider to compare unenhanced outputs from the same camera at the same moment.</p>
       <div id="comparison-scenes" class="case-select" role="group" aria-label="Comparison scene"></div>
       <div class="viewer">
